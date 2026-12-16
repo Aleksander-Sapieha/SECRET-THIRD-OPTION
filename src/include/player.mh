@@ -1,0 +1,52 @@
+#ifndef PLAYER_MH
+#define PLAYER_MH
+
+#include "str.h"
+#include <objc/Object.h>
+
+typedef struct {
+    str name;
+    int health;
+    int score;
+    int coins;
+    int defence;
+} PlayerType;
+
+@interface Player : Object
+{
+    str _name;
+    int _health;
+    int _score;
+    int _coins;
+    int _defence;
+    char _healthStr[12];
+    char _scoreStr[12];
+    char _coinsStr[12];
+    char _defenceStr[12];
+}
++ (instancetype)alloc;
+- (instancetype)initWithName:(str)name health:(int)health score:(int)score;
+
+- (str)getName;
+- (void)setName:(str)name;
+- (int)getHealth;
+- (void)setHealth:(int)health;
+- (str)getHealthStr;
+- (void)setHealth:(int)health;
+- (int)getScore;
+- (str)getScoreStr;
+- (void)setScore:(int)score;
+- (int)getCoins;
+- (str)getCoinsStr;
+- (int)getDefense;
+- (str)getDefenseStr;
+- (void)setDefense:(int)defence;
+- (void)setCoins:(int)coins;
+- (void)addCoins:(int)coins;
+- (void)removeCoins:(int)coins;
+- (void)setDefense:(int)defence;
+- (void)clampStats;
+
+@end
+
+#endif
