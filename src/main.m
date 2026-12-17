@@ -3,7 +3,7 @@
 #include <time.h>
 
 #include "str.h"
-#include "player.mh"
+#import "player.mh"
 
 
 void clearScreen() {

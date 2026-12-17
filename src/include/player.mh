@@ -1,6 +1,3 @@
-#ifndef PLAYER_MH
-#define PLAYER_MH
-
 #include "str.h"
 #include <objc/Object.h>
 
@@ -48,5 +45,3 @@ typedef struct {
 - (void)clampStats;
 
 @end
-
-#endif
