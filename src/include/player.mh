@@ -1,6 +1,8 @@
 #include "str.h"
 #include <objc/Object.h>
 
+#define INVENTORY_SIZE 10
+
 typedef struct {
     str name;
     int health;
@@ -9,6 +11,15 @@ typedef struct {
     int defence;
 } PlayerType;
 
+typedef struct {
+    str name;
+    int quantity;
+} Item;
+
+typedef struct {
+    Item items[INVENTORY_SIZE];
+} PlayerInventory;
+
 @interface Player : Object
 {
     str _name;
@@ -16,20 +27,21 @@ typedef struct {
     int _score;
     int _coins;
     int _defence;
+    PlayerInventory *_inventory;
     char _healthStr[12];
     char _scoreStr[12];
     char _coinsStr[12];
     char _defenceStr[12];
 }
 + (instancetype)alloc;
-- (instancetype)initWithName:(str)name health:(int)health score:(int)score;
+- (instancetype)initWithName:(str)name health:(int)health score:(int)score inventory:(PlayerInventory *)inventory;
 
 - (str)getName;
 - (void)setName:(str)name;
 - (int)getHealth;
 - (void)setHealth:(int)health;
 - (str)getHealthStr;
-- (void)setHealth:(int)health;
+- (void)setInventory:(PlayerInventory *)inventory;
 - (int)getScore;
 - (str)getScoreStr;
 - (void)setScore:(int)score;
@@ -37,11 +49,12 @@ typedef struct {
 - (str)getCoinsStr;
 - (int)getDefense;
 - (str)getDefenseStr;
+- (void)printInventory;
 - (void)setDefense:(int)defence;
 - (void)setCoins:(int)coins;
 - (void)addCoins:(int)coins;
 - (void)removeCoins:(int)coins;
-- (void)setDefense:(int)defence;
+- (void)addToInventory:(Item)item quantity:(int)quantity;
 - (void)clampStats;
 
 @end

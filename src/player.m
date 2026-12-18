@@ -10,12 +10,13 @@
     return class_createInstance(self, 0);
 }
 
-- (instancetype)initWithName:(str)name health:(int)health score:(int)score {
+- (instancetype)initWithName:(str)name health:(int)health score:(int)score inventory:(PlayerInventory *)inventory {
     _name = name;
     _health = health;
     _score = score;
     _coins = 0;
     _defence = 0;
+    _inventory = inventory;
     [self clampStats];
     return self;
 }
@@ -92,6 +93,36 @@
 - (void)setDefense:(int)defence {
     _defence = defence;
     [self clampStats];
+}
+
+- (void)printInventory {
+    printf("=== INVENTORY ===\n");
+
+    if (_inventory->items[0].quantity > 0) {
+        for (int i = 0; i < INVENTORY_SIZE; i++) {
+            if (_inventory->items[i].quantity > 0) {
+                printf("%d. %s x%d\n",
+                    i + 1,
+                    fromStr(_inventory->items[i].name),
+                    _inventory->items[i].quantity
+                );
+            }
+        }
+    } else {
+        printf("Inventory is empty.\n");
+    }
+}
+
+- (void)addToInventory:(Item)item quantity:(int)quantity {
+    for (int i = 0; i < INVENTORY_SIZE; i++) {
+        if (_inventory->items[i].quantity == 0) {
+            _inventory->items[i].name = item.name;
+            _inventory->items[i].quantity = quantity;
+            return;
+        }
+    }
+
+    printf("Inventory is full!\n");
 }
 
 - (void)clampStats{
